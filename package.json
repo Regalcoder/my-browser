@@ -1,6 +1,6 @@
 {
   "name": "my-custom-browser",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A modern multi-tab web browser built with Electron",
   "main": "main.js",
   "author": "Kenneth Obinna Ndubueze",
@@ -10,12 +10,22 @@
     "dist": "electron-builder"
   },
   "devDependencies": {
-    "electron": "^...",
-    "electron-builder": "^..."
+    "electron": "^40.7.0",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9"
   },
   "build": {
-    "appId": "com.yourname.custombrowser",
-    "productName": "My Custom Browser",
+    "appId": "com.Aether.custombrowser",
+    "productName": "Aether Browser",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "RegalCoder",
+        "repo": "my-browser"
+      }
+    ],
     "directories": {
       "output": "dist"
     },
@@ -23,13 +33,17 @@
       "**/*"
     ],
     "win": {
-      "target": "nsis"
+      "target": ["nsis"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
     },
     "mac": {
-      "target": "dmg"
+      "target": ["dmg"]
     },
     "linux": {
-      "target": "AppImage"
+      "target": ["AppImage"]
     }
   }
 }

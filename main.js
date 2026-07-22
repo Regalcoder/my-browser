@@ -1,5 +1,17 @@
-const { app, BrowserWindow, ipcMain } = require('electron')
+const { app, BrowserWindow, ipcMain, dialog } = require('electron')
 const path = require('path')
+
+const { autoUpdater } = require('electron-updater')
+
+
+// 📍 ADD THIS BLOCK HERE:
+autoUpdater.autoDownload = true
+
+function checkForUpdates() {
+    // Only check for updates when running in a packaged build
+    if (!app.isPackaged) return
+    autoUpdater.checkForUpdatesAndNotify()
+}
 
 // Keep a reference to the main window globally so our webview listener can access it
 let win;
@@ -76,6 +88,8 @@ app.on('web-contents-created', (event, wc) => {
 
 app.whenReady().then(() => {
     createWindow()
+
+    checkForUpdates()
 })
 
 app.on('window-all-closed', () => {
@@ -99,4 +113,25 @@ ipcMain.handle('fetch-news-native', async () => {
     } catch (error) {
         return { success: false, error: error.message }
     }
+})
+
+autoUpdater.on('update-available', () => {
+    console.log('New update found. Downloading in background...')
+})
+
+autoUpdater.on('update-downloaded', (info) => {
+    dialog.showMessageBox({
+        type: 'info',
+        title: 'Update Ready',
+        message: `A new version (${info.version}) of Aether Browser is ready. Restart now to apply updates?`,
+        buttons: ['Restart Now', 'Later']
+    }).then((result) => {
+        if (result.response === 0) {
+            autoUpdater.quitAndInstall()
+        }
+    })
+})
+
+autoUpdater.on('error', (err) => {
+    console.error('Auto-updater error:', err)
 })
