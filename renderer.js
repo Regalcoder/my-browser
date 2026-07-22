@@ -22,6 +22,9 @@ window.addEventListener('DOMContentLoaded', () => {
   const backButton      = document.getElementById('back-btn')
   const forwardButton   = document.getElementById('forward-btn')
   const reloadButton    = document.getElementById('reload-btn')
+
+  const themeToggleBtn  = document.getElementById('theme-toggle-btn')
+
   const loadingBar      = document.getElementById('loading-bar')
   const errorBar        = document.getElementById('error-bar')
   const errorText       = document.getElementById('error-text')
@@ -523,6 +526,17 @@ window.addEventListener('DOMContentLoaded', () => {
       const activeTab = getActiveTab()
       if (activeTab) activeTab.webview.reload()
     })
+  }
+
+  // 📍 ADD THIS BLOCK HERE:
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      toggleTheme()
+    })
+  }
+
+  if (newTabButton) {
+    newTabButton.addEventListener('click', () => createTab())
   }
 
   if (newTabButton) {
