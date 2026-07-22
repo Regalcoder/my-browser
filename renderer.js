@@ -539,10 +539,6 @@ window.addEventListener('DOMContentLoaded', () => {
     newTabButton.addEventListener('click', () => createTab())
   }
 
-  if (newTabButton) {
-    newTabButton.addEventListener('click', () => createTab())
-  }
-
   document.querySelectorAll('.shortcut').forEach(btn => {
     btn.addEventListener('click', () => {
       const url = btn.getAttribute('data-url')
